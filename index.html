@@ -69,6 +69,12 @@
       background-color: #0f172a;
     }
 
+    /* Videos cannot be played on paper: the print/PDF view swaps each one for
+       its still frame. */
+    .media-item img.media-print {
+      display: none;
+    }
+
     .media-caption {
       display: flex;
       flex-wrap: wrap;
@@ -109,6 +115,19 @@
       }
       .media-item {
         break-inside: avoid;
+        max-width: 420px !important;
+      }
+      .media-grid[data-count="2"] .media-item {
+        max-width: 300px !important;
+      }
+      .media-item video {
+        display: none !important;
+      }
+      .media-print,
+      .media-item img.media-print {
+        display: block;
+        width: 100%;
+        height: auto;
       }
     }
   </style>
@@ -221,6 +240,7 @@
                   <source src="media/item1-ceiling-fan.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
+                <img class="media-print" src="media/item1-ceiling-fan-poster.jpg" alt="Still frame: living room ceiling fan">
                 <figcaption class="media-caption">
                   <span class="media-label">Video</span>
                   <span>Living room ceiling fan — operated by the wall switch and the remote, but the fan does not turn.</span>
@@ -267,6 +287,7 @@
                   <source src="media/item2-right-ac.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
+                <img class="media-print" src="media/item2-right-ac-poster.jpg" alt="Still frame: right bedroom air conditioner">
                 <figcaption class="media-caption">
                   <span class="media-label">Video · Right bedroom</span>
                   <span>Air conditioner with the power switch on — no indicator light and no response.</span>
@@ -277,6 +298,7 @@
                   <source src="media/item2-left-ac.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
+                <img class="media-print" src="media/item2-left-ac-poster.jpg" alt="Still frame: left bedroom air conditioner">
                 <figcaption class="media-caption">
                   <span class="media-label">Video · Left bedroom</span>
                   <span>Power switch flipped — the display and indicator light come on, but the unit cannot be tested without the remote.</span>
@@ -416,6 +438,7 @@
                   <source src="media/item6-tp-holder.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
+                <img class="media-print" src="media/item6-tp-holder-poster.jpg" alt="Still frame: toilet paper holder in the master bathroom">
                 <figcaption class="media-caption">
                   <span class="media-label">Video</span>
                   <span>Toilet paper holder — it pulls away from the wall and is about to come off.</span>
