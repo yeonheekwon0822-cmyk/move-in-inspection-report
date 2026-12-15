@@ -18,14 +18,18 @@
     }
 
     /* Attached evidence (videos and photos) inside a report card.
-       One item fills the card width; a pair sits side by side on larger
-       screens and stacks on phones. Nothing is cropped: each media file
-       keeps its own aspect ratio. */
+       One item sits in the middle of the card; a pair sits side by side on
+       larger screens and stacks on phones. Nothing is cropped: every file
+       keeps its own aspect ratio, and the width is capped by its shape so
+       the page does not become one long scroll of media.
+       The four phone videos are portrait (720 x 1280 with rotation
+       metadata), so a video is the narrowest of the three. */
     .media-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
       align-items: start;
+      justify-items: center;
       margin-top: 1.25rem;
     }
 
@@ -38,10 +42,20 @@
 
     .media-item {
       margin: 0;
+      width: 100%;
+      max-width: 460px;
       border: 1px solid #e2e8f0;
       border-radius: 0.75rem;
       overflow: hidden;
-      background-color: #f8fafc;
+      background-color: #ffffff;
+    }
+
+    .media-item--video {
+      max-width: 360px;
+    }
+
+    .media-item--wide {
+      max-width: 640px;
     }
 
     .media-item video,
@@ -202,8 +216,8 @@
 
             <!-- Attached evidence: living room ceiling fan -->
             <div class="media-grid" data-count="1">
-              <figure class="media-item">
-                <video controls playsinline preload="metadata" width="1280" height="720" poster="media/item1-ceiling-fan-poster.jpg" aria-label="Video: living room ceiling fan does not respond when the switch and remote are used">
+              <figure class="media-item media-item--video">
+                <video controls playsinline preload="metadata" width="720" height="1280" poster="media/item1-ceiling-fan-poster.jpg" aria-label="Video: living room ceiling fan does not respond when the switch and remote are used">
                   <source src="media/item1-ceiling-fan.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
@@ -248,8 +262,8 @@
 
             <!-- Attached evidence: right bedroom video (IMG_1508), left bedroom video (IMG_1507) -->
             <div class="media-grid" data-count="2">
-              <figure class="media-item">
-                <video controls playsinline preload="metadata" width="1280" height="720" poster="media/item2-right-ac-poster.jpg" aria-label="Video: right bedroom air conditioner shows no response or indicator light">
+              <figure class="media-item media-item--video">
+                <video controls playsinline preload="metadata" width="720" height="1280" poster="media/item2-right-ac-poster.jpg" aria-label="Video: right bedroom air conditioner shows no response or indicator light">
                   <source src="media/item2-right-ac.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
@@ -258,8 +272,8 @@
                   <span>Air conditioner with the power switch on — no indicator light and no response.</span>
                 </figcaption>
               </figure>
-              <figure class="media-item">
-                <video controls playsinline preload="metadata" width="1280" height="720" poster="media/item2-left-ac-poster.jpg" aria-label="Video: left bedroom air conditioner shows an indicator light when switched on">
+              <figure class="media-item media-item--video">
+                <video controls playsinline preload="metadata" width="720" height="1280" poster="media/item2-left-ac-poster.jpg" aria-label="Video: left bedroom air conditioner shows an indicator light when switched on">
                   <source src="media/item2-left-ac.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
@@ -397,8 +411,8 @@
 
             <!-- Attached evidence: master bathroom toilet paper holder -->
             <div class="media-grid" data-count="1">
-              <figure class="media-item">
-                <video controls playsinline preload="metadata" width="1280" height="720" poster="media/item6-tp-holder-poster.jpg" aria-label="Video: loose toilet paper holder on the master bathroom wall">
+              <figure class="media-item media-item--video">
+                <video controls playsinline preload="metadata" width="720" height="1280" poster="media/item6-tp-holder-poster.jpg" aria-label="Video: loose toilet paper holder on the master bathroom wall">
                   <source src="media/item6-tp-holder.mp4" type="video/mp4">
                   Your browser does not support embedded video.
                 </video>
@@ -489,7 +503,7 @@
                   <span>Kitchen drawer — the front panel sits unevenly, with a gap along the top edge.</span>
                 </figcaption>
               </figure>
-              <figure class="media-item">
+              <figure class="media-item media-item--wide">
                 <img src="media/note2-drawer-2.jpg" alt="Close-up of the cracked wood at the top edge inside the kitchen drawer" loading="lazy" width="2048" height="1536">
                 <figcaption class="media-caption">
                   <span class="media-label">Photo 2 of 2</span>
