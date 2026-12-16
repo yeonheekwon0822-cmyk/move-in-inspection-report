@@ -58,6 +58,12 @@
       max-width: 640px;
     }
 
+    /* One clip (the master bathroom toilet seat) is filmed in landscape, so it
+       gets a wider cap than a portrait phone video but stays inside the card. */
+    .media-item--landscape {
+      max-width: 560px;
+    }
+
     .media-item video,
     .media-item img {
       display: block;
@@ -97,6 +103,79 @@
       color: #1e293b;
     }
 
+    /* NOTE #1 carries five photos of the same flooring damage. They are laid
+       out as a small contact sheet, three across on every screen size, so the
+       card stays short instead of turning the page into a long scroll. Each
+       tile opens the full-size photo. */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .photo-grid {
+        gap: 0.75rem;
+      }
+    }
+
+    .photo-grid figure {
+      position: relative;
+      margin: 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background-color: #f1f5f9;
+    }
+
+    .photo-grid a {
+      display: block;
+      line-height: 0;
+      cursor: zoom-in;
+    }
+
+    .photo-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: opacity 0.15s ease;
+    }
+
+    .photo-grid a:hover img {
+      opacity: 0.85;
+    }
+
+    .photo-index {
+      position: absolute;
+      top: 0.375rem;
+      left: 0.375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.25rem;
+      height: 1.25rem;
+      padding: 0 0.3125rem;
+      border-radius: 9999px;
+      background-color: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .photo-hint {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-top: 0.625rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: #64748b;
+    }
+
     /* Print styles: drop the top bar, keep cards intact across page breaks */
     @media print {
       body {
@@ -116,6 +195,17 @@
       }
       .media-grid[data-count="2"] .media-item {
         max-width: 260px !important;
+      }
+      .media-item--landscape {
+        max-width: 420px !important;
+      }
+      .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.375rem !important;
+      }
+      .photo-grid figure,
+      .photo-grid a {
+        break-inside: avoid;
       }
       .media-item video {
         display: none !important;
@@ -154,7 +244,7 @@
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-slate-100 text-slate-700">
           Property Condition Report
         </span>
-        <span class="text-xs text-slate-400">Move-in Documentation</span>
+        <span class="text-xs text-slate-400">Move-in Documentation · Updated December 16, 2026</span>
       </div>
 
       <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
@@ -202,7 +292,7 @@
         </div>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-          6 Action Items
+          7 Action Items
         </span>
       </div>
 
@@ -358,9 +448,25 @@
               Damaged Shower Hose in Upstairs Bathroom (2F)
             </h3>
 
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              The shower hose in the bathroom of the upstairs right small bedroom is broken/damaged.
-            </p>
+            <div class="text-sm sm:text-base text-slate-600 leading-relaxed space-y-2">
+              <p>The shower hose in the bathroom of the upstairs right small bedroom is broken/damaged.</p>
+              <p>The hose is no longer attached to the hand shower: when the water is turned on, it pours out of the bottom of the handle rather than through the shower head.</p>
+            </div>
+
+            <!-- Attached evidence: shower hose in the upstairs bathroom -->
+            <div class="media-grid" data-count="1">
+              <figure class="media-item media-item--video">
+                <video controls playsinline preload="metadata" width="720" height="1280" poster="media/item4-shower-hose-poster.jpg" aria-label="Video: shower hose broken at the hand shower, with water pouring out of the bottom of the handle">
+                  <source src="media/item4-shower-hose.mp4" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
+                <img class="media-print" src="media/item4-shower-hose-poster.jpg" alt="Still frame: water running out of the hand shower handle where the hose has come away">
+                <figcaption class="media-caption">
+                  <span class="media-label">Video</span>
+                  <span>Hand shower in use — the hose has come away at the handle, so the water runs out of the bottom of it.</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
@@ -445,6 +551,46 @@
           </div>
         </article>
 
+        <!-- Critical item 7 -->
+        <article class="report-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-600 text-white">ITEM #7</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200" title="Priority 3 out of 5">
+                  <span class="text-amber-500 tracking-tighter text-sm leading-none">★★★</span><span class="text-slate-300 tracking-tighter text-sm leading-none">☆☆</span>
+                  <span class="ml-0.5">(3/5)</span>
+                </span>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Master Bathroom (2F)</span>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">
+              Misaligned or Damaged Toilet Seat in Master Bathroom (2F)
+            </h3>
+
+            <div class="text-sm sm:text-base text-slate-600 leading-relaxed space-y-2">
+              <p>The toilet seat in the master bathroom on the second floor does not sit properly on the bowl. Whenever someone sits on it, the seat twists and shifts to one side, so it cannot be used as it is.</p>
+              <p>We are not sure whether the seat is simply the wrong size for this bowl or whether the hinge/mount is broken, but it would need to be checked and re-fitted or replaced.</p>
+            </div>
+
+            <!-- Attached evidence: toilet seat in the master bathroom -->
+            <div class="media-grid" data-count="1">
+              <figure class="media-item media-item--video media-item--landscape">
+                <video controls playsinline preload="metadata" width="1280" height="720" poster="media/item7-toilet-seat-poster.jpg" aria-label="Video: toilet seat in the master bathroom sits out of line with the bowl">
+                  <source src="media/item7-toilet-seat.mp4" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
+                <img class="media-print" src="media/item7-toilet-seat-poster.jpg" alt="Still frame: toilet seat sitting out of line with the bowl">
+                <figcaption class="media-caption">
+                  <span class="media-label">Video</span>
+                  <span>Toilet seat — the seat ring does not line up with the bowl, so it moves whenever it is sat on.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -489,8 +635,47 @@
               Damaged Flooring in Upstairs Small Bedrooms (2F)
             </h3>
 
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Sections of the flooring in both upstairs small bedrooms are already chipped/damaged. Please let us know if you would like us to send photos of this.
+            <div class="text-sm sm:text-base text-slate-600 leading-relaxed space-y-2">
+              <p>Sections of the flooring in both upstairs small bedrooms are already chipped/damaged, including plank edges that have lifted and corners that have broken away.</p>
+              <p>We are noting this as the condition at move-in; no repair is being requested for it.</p>
+            </div>
+
+            <!-- Attached evidence: flooring damage in the upstairs small bedrooms (5 photos, compact grid) -->
+            <div class="photo-grid">
+              <figure>
+                <a href="media/note1-flooring-1.jpg" target="_blank" rel="noopener" title="Open full-size photo 1 of 5">
+                  <img src="media/note1-flooring-1.jpg" alt="Flooring with the corner of one plank lifted up at a joint" loading="lazy" width="2048" height="1536">
+                </a>
+                <span class="photo-index">1</span>
+              </figure>
+              <figure>
+                <a href="media/note1-flooring-2.jpg" target="_blank" rel="noopener" title="Open full-size photo 2 of 5">
+                  <img src="media/note1-flooring-2.jpg" alt="Flooring with a broken corner of a plank lifting away from its neighbour" loading="lazy" width="2048" height="1536">
+                </a>
+                <span class="photo-index">2</span>
+              </figure>
+              <figure>
+                <a href="media/note1-flooring-3.jpg" target="_blank" rel="noopener" title="Open full-size photo 3 of 5">
+                  <img src="media/note1-flooring-3.jpg" alt="Close-up of a plank whose edge has lifted away at a seam" loading="lazy" width="2048" height="1536">
+                </a>
+                <span class="photo-index">3</span>
+              </figure>
+              <figure>
+                <a href="media/note1-flooring-4.jpg" target="_blank" rel="noopener" title="Open full-size photo 4 of 5">
+                  <img src="media/note1-flooring-4.jpg" alt="Chipped and scratched surface on a plank of the flooring" loading="lazy" width="2048" height="1536">
+                </a>
+                <span class="photo-index">4</span>
+              </figure>
+              <figure>
+                <a href="media/note1-flooring-5.jpg" target="_blank" rel="noopener" title="Open full-size photo 5 of 5">
+                  <img src="media/note1-flooring-5.jpg" alt="Lifted plank edge with a small chipped hole beside the seam" loading="lazy" width="2048" height="1536">
+                </a>
+                <span class="photo-index">5</span>
+              </figure>
+            </div>
+            <p class="photo-hint">
+              <span>Photos 1–5 — lifted plank edges and chipped surface in the upstairs small bedrooms.</span>
+              <span class="no-print">Tap a photo to open it full size.</span>
             </p>
           </div>
         </article>
